@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nepal Gaming</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101820;color:white;text-align:center;font-family:Arial}
+h1{color:#00e676}
+canvas{background:#333;width:95%;max-width:400px;border:3px solid white;border-radius:10px}
+button{padding:14px 28px;margin:8px;border:0;border-radius:12px;background:#00c853;color:white;font-size:20px}
+</style>
+</head>
+<body>
+<h1>🇳🇵 NEPAL GAMING</h1>
+<h3>CAR RACING 🏎️</h3>
+<p>Score: <span id="score">0</span></p>
+<canvas id="game" width="360" height="520"></canvas>
+<div>
+<button onclick="move(-1)">⬅️ LEFT</button>
+<button onclick="move(1)">RIGHT ➡️</button>
+</div>
+<button onclick="start()">START GAME</button>
+<script>
+const c=document.getElementById("game");
+const ctx=c.getContext("2d");
+let car=155,enemy=80,ey=-100,score=0,running=false;
+function draw(){
+ctx.fillStyle="#333";ctx.fillRect(0,0,360,520);
+ctx.fillStyle="#fff";
+for(let y=0;y<520;y+=100)ctx.fillRect(175,y,8,50);
+ctx.fillStyle="#00e676";
+ctx.fillRect(car,430,45,65);
+ctx.fillStyle="white";
+ctx.fillRect(car+7,440,31,15);
+ctx.fillStyle="red";
+ctx.fillRect(enemy,ey,45,65);
+ctx.fillStyle="white";
+ctx.fillRect(enemy+7,ey+10,31,15);
+}
+function move(d){
+car=Math.max(5,Math.min(310,car+d*35));
+}
+function start(){
+if(running)return;
+car=155;enemy=80;ey=-100;score=0;running=true;
+loop();
+}
+function loop(){
+if(!running)return;
+ey+=5+score/100;
+if(ey>520){ey=-80;enemy=Math.random()*310;score+=10;
+document.getElementById("score").textContent=score;}
+if(ey+65>430&&ey<495&&car<enemy+45&&car+45>enemy){
+running=false;
+alert("Game Over! Score: "+score);
+draw();return;
+}
+draw();
+requestAnimationFrame(loop);
+}
+draw();
+</script>
+</body>
+</html>
